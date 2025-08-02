@@ -1,0 +1,31 @@
+{% extends "todos/base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow p-4">
+        <h3 class="text-primary">{{ todo.title }}</h3>
+        <hr>
+
+        <p><strong>Description:</strong> {{ todo.short_description }}</p>
+        <p><strong>Created On:</strong> {{ todo.date_created|date:"M d, Y" }}</p>
+        <p><strong>Created By:</strong> {{ todo.user }}</p>
+        <p>
+          <strong>Status:</strong>
+          {% if todo.is_done %}
+            <span class="badge bg-success">Completed</span>
+          {% else %}
+            <span class="badge bg-warning text-dark">Pending</span>
+          {% endif %}
+        </p>
+
+        <div class="mt-4">
+          <a href="{% url 'todo-update' todo.id %}" class="btn btn-outline-primary me-2">✏️ Edit</a>
+          <a href="{% url 'todo-delete' todo.id %}" class="btn btn-outline-danger">🗑️ Delete</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}
